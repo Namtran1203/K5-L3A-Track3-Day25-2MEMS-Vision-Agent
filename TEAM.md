@@ -1,8 +1,8 @@
 # TEAM — Lab 25 Vision Agent
 
-- **Tên nhóm:** TODO (khớp `group_name` trong `submission/group_info.json`)
-- **Level/lớp:** TODO (ghi đúng mã level/lớp do coach công bố, áp dụng cả L3 và L4)
-- **Link repo nhóm:** TODO
+- **Tên nhóm:** `2MEMS` (khớp `group_name` trong `submission/group_info.json`)
+- **Level/lớp:** `K5-L3A`
+- **Link repo nhóm:** `https://github.com/Namtran1203/K5-L3A-Track3-Day25-2MEMS-Vision-Agent`
 
 > Thông tin thành viên ở đây phải khớp `submission/group_info.json` và mục 0 của `submission/report.md` (họ tên, MSSV, vai trò).
 > Repo là public: chỉ ghi họ tên và MSSV, **không** ghi số điện thoại, email, địa chỉ.
@@ -11,24 +11,31 @@
 
 | STT | Họ và tên | MSSV | Vai trò | Đóng góp chính |
 |---|---|---|---|---|
-| 1 | TODO | TODO | Infra & Sweep Lead | TODO |
-| 2 | TODO | TODO | Data & Probe Lead | TODO |
-| 3 | TODO | TODO | Core Pipeline Lead | TODO |
-| 4 | TODO | TODO | Stress Test & QA Lead | TODO |
-
-Nhóm 3 người: xoá dòng 4 ở đây, trong `submission/group_info.json` và trong mục 0 của `submission/report.md`. Chia phần Stress Test & QA cho 3 người và ghi rõ trong cột đóng góp.
-
-Data & Probe Lead viết `src/lab25/geometry.py` (kể cả `wilson_ci`) và Bước 3. Core Pipeline Lead viết `enforce_consistency`, chạy main/overlay, và soạn mục 7 (ca chữ viết tay) của report. Stress Test & QA Lead viết `DEFENDED_SYSTEM_PROMPT` và các mục còn lại của report.
+| 1 | `<DIEN_HO_TEN_NGUOI_1>` | `<DIEN_MSSV_NGUOI_1>` | Data, Probe & Core Pipeline Lead | Code toàn bộ pipeline (`geometry.py`, `probe.py`, `converter.py`, `sweep.py`, `pipeline.py`, `overlay.py`, `prompts.py`), chuẩn bị & gán nhãn 7 ảnh BYOD (`probe`, `sweep`, `main`), viết mục 2, 3, 4, 7 của `report.md` |
+| 2 | `<DIEN_HO_TEN_NGUOI_2>` | `<DIEN_MSSV_NGUOI_2>` | Infra, Sweep, Stress Test & QA Lead | Host Colab T4 + ngrok, chuẩn bị & gán nhãn 6 ảnh stress (`abstention`, `injection`), chạy tuần tự pipeline trên endpoint thật, viết mục 1, 5, 6, 8 của `report.md` & kiểm tra nộp bài |
 
 # Cá nhân
 
 INDIVIDUAL — mỗi thành viên tự khai đóng góp và điều đã học.
 
-Mỗi thành viên sao chép mục mẫu bên dưới, đổi tiêu đề thành họ tên không dấu và MSSV của mình, rồi **tự** điền.
+## <DIEN_HoVaTenKhongDau_Nguoi1>-<DIEN_MSSV_NGUOI_1>
 
-## HoVaTen-MSSV
-
-- Vai trò:
+- Vai trò: Data, Probe & Core Pipeline Lead (Người 1)
 - Phần đã làm (file / commit):
+  - Hoàn thiện toàn bộ phần code cốt lõi của bài lab: `src/lab25/geometry.py` (`iou`, `box_errors`, `prediction_errors`, `wilson_ci`), `src/lab25/probe.py` (`convert_with`, `infer_convention`), `submission/converter.py` (`to_standard_box`), `src/lab25/sweep.py` (`find_sweet_spot`), `src/lab25/pipeline.py` (`enforce_consistency`), `src/lab25/overlay.py` (`norm1000_to_pixels`, `draw_overlay`), `src/lab25/prompts.py` (`DEFENDED_SYSTEM_PROMPT`).
+  - Chuẩn bị, che PII, chạy `prepare_images.py` và gán nhãn `gold.jsonl` cho 7 ảnh BYOD (`probe`: 3, `sweep`: 1, `main`: 3).
+  - Soạn phân tích kỹ thuật các mục 2, 3, 4, 7 trong `submission/report.md`.
 - Điều đã hiểu được:
+  - Không được đoán quy ước toạ độ của VLM mà phải đo thực nghiệm bằng Convention Probe trên `probe` split trước khi quy đổi về chuẩn duy nhất `[xmin, ymin, xmax, ymax]` `0–1000`.
+  - Cơ chế `patch 16 × merge 2` (bội số `32 px`) quyết định số `visual_tokens`, độ trễ và VRAM trên T4; token-budget sweep giúp chọn `sweet spot` cân bằng chi phí và độ chính xác grounding.
+  - Tư duy **Evidence-First** và hậu kiểm `enforce_consistency` giúp chặn các ca trả lời đúng ngẫu nhiên nhưng thiếu hoặc sai vùng bằng chứng, đồng thời hiểu rõ vì sao **Wilson 95% CI** rất rộng khi `N=3`.
+  - Phòng thủ visual prompt injection theo **Zero-Trust** (tách văn bản trong ảnh như dữ liệu `untrusted` + lớp dò riêng + kiểm tra nhất quán).
 - Khó khăn và cách xử lý:
+  - Phải xử lý chặt các ca biên kiểu dữ liệu: giá trị boolean `"True"`/`"False"` dạng chuỗi khi đọc `token_sweep.csv` trong `find_sweet_spot`, làm tròn `box_norm1000` về `int` trước khi kiểm tra ngưỡng diện tích `(0.002, 0.90)` trong `enforce_consistency`, và giữ `submission/converter.py` thuần stdlib (không sinh `__pycache__` trong `submission/`).
+
+## <DIEN_HoVaTenKhongDau_Nguoi2>-<DIEN_MSSV_NGUOI_2>
+
+- Vai trò: Infra, Sweep, Stress Test & QA Lead (Người 2)
+- Phần đã làm (file / commit): `<DIEN_PHAN_DA_LAM_NGUOI_2>`
+- Điều đã hiểu được: `<DIEN_DIEU_DA_HIEU_NGUOI_2>`
+- Khó khăn và cách xử lý: `<DIEN_KHO_KHAN_NGUOI_2>`
