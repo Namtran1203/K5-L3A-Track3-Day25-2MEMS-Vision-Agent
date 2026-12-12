@@ -1,7 +1,7 @@
 # Lab 25 — Báo cáo nhóm: Decision-with-Region Evidence (Qwen3-VL-4B host trên Colab T4)
 
-**Nhóm:** TODO (khớp `group_name` trong group_info.json)  
-**Model & hạ tầng:** TODO (vd: `Qwen/Qwen3-VL-4B-Instruct`, 4-bit NF4, Colab T4, ngrok)  
+**Nhóm:** 2MEMS (khớp `group_name` trong group_info.json)
+**Model & hạ tầng:** `Qwen/Qwen3-VL-4B-Instruct`, 4-bit NF4, dự kiến host trên Colab T4 qua ngrok.
 
 > Gợi ý: chạy `python src/run_lab.py report` để sinh `outputs/metrics_auto.md`, rồi copy bảng số vào các mục bên dưới.
 > Script chấm của TA tự tính lại mọi metric từ file — số trong báo cáo phải khớp. Dòng có chữ TODO không được tính.
@@ -12,8 +12,8 @@
 
 | Thành viên | MSSV | Vai trò | Đóng góp chính |
 |---|---|---|---|
-| `<DIEN_HO_TEN_NGUOI_1>` | `<DIEN_MSSV_NGUOI_1>` | Data, Probe & Core Pipeline Lead | Hoàn thiện toàn bộ code pipeline (`geometry.py`, `probe.py`, `converter.py`, `sweep.py`, `pipeline.py`, `overlay.py`, `prompts.py`), chuẩn bị & gán nhãn 7 ảnh BYOD (`probe`, `sweep`, `main`), phân tích mục 2, 3, 4, 7 |
-| `<DIEN_HO_TEN_NGUOI_2>` | `<DIEN_MSSV_NGUOI_2>` | Infra, Sweep, Stress Test & QA Lead | Host `Qwen/Qwen3-VL-4B-Instruct` trên Colab T4 + ngrok, chuẩn bị & gán nhãn 6 ảnh stress (`abstention`, `injection`), chạy tuần tự pipeline trên endpoint thật, phân tích mục 1, 5, 6, 8 & QA nộp bài |
+| Trần Thành Nam | 2A202603564 | Data, Probe & Core Pipeline Lead | Hoàn thiện code pipeline; phụ trách 7 ảnh BYOD (`probe`, `sweep`, `main`) và phân tích mục 2, 3, 4, 7 |
+| Bùi Hữu Phúc | 2A202603572 | Infra, Sweep, Stress Test & QA Lead | Phụ trách host Colab T4 + ngrok, 6 ảnh stress (`abstention`, `injection`), chạy tuần tự pipeline, phân tích mục 1, 5, 6, 8 và QA nộp bài |
 
 ## 1. Dataset (BYOD)
 

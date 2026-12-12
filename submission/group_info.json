@@ -1,9 +1,7 @@
 {
-  "group_name": "TODO",
+  "group_name": "2MEMS",
   "members": [
-    {"name": "TODO", "student_id": "TODO", "role": "Infra & Sweep Lead"},
-    {"name": "TODO", "student_id": "TODO", "role": "Data & Probe Lead"},
-    {"name": "TODO", "student_id": "TODO", "role": "Core Pipeline Lead"},
-    {"name": "TODO", "student_id": "TODO", "role": "Stress Test & QA Lead"}
+    {"name": "Trần Thành Nam", "student_id": "2A202603564", "role": "Data, Probe & Core Pipeline Lead"},
+    {"name": "Bùi Hữu Phúc", "student_id": "2A202603572", "role": "Infra, Sweep, Stress Test & QA Lead"}
   ]
 }
